@@ -1,7 +1,7 @@
-name: ML-DSA platform probe
+name: ML-DSA macOS probe
 on:
   push:
-    branches: [probe/ml-dsa-platforms]
+    branches: [probe/ml-dsa-macos]
 permissions:
   contents: read
 jobs:
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04, windows-latest, windows-2022, macos-latest]
+        os: [macos-15, macos-14, macos-15-intel, macos-26]
         dotnet: ['10', '11']
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
