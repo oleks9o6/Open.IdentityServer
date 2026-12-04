@@ -1,0 +1,21 @@
+name: ML-DSA platform probe
+on:
+  push:
+    branches: [probe/ml-dsa-platforms]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04, windows-latest, windows-2022, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Probe
+        shell: bash
+        run: dotnet run probe/probe.cs
